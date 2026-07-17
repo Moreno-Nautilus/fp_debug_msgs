@@ -1,5 +1,9 @@
-# Grasp + transport one assembly step, executed by the grasp node
+# One assembly step's grasp + transport, executed by the grasp node
 # (grasping, path planning, collision avoidance — grasp node's scope).
+# Contract (2026-07-17): on success the grasp node has ALSO transported the
+# grasped part to its PRE-ASSEMBLY point (the pre-insertion pose, i.e. the
+# last frame of the plan's disassembly path) — the insertion step starts
+# directly from where this action ends.
 #
 # GOAL fields: names/types agreed 2026-07-15.
 # assembly_name follows Fabrica's naming convention: the assembly's directory
@@ -14,13 +18,16 @@ int32 insertion_part_id   # the MOVE part
 string holder_robot       # "left" | "right"
 string inserter_robot     # "left" | "right"
 ---
-# RESULT — DRAFT (proposed 2026-07-15, not yet agreed with the grasp-node side)
+# RESULT
 bool success
-string error_code         # empty on success; e.g. "PLANNING_FAILED", "GRASP_FAILED", "TRANSPORT_FAILED"
+string error_code         # DRAFT: empty on success; e.g. "PLANNING_FAILED", "GRASP_FAILED", "TRANSPORT_FAILED"
 string message
-# Where the insertion part actually ended up (pre-insertion hover pose, robot
-# base frame) — lets the insertion policy start from reality, not the command.
-geometry_msgs/PoseStamped achieved_part_pose
+# The resulting grasp (agreed 2026-07-17): pose of the grasped (insertion)
+# part relative to the reference frame named in header.frame_id — tentatively
+# the inserter arm's end-effector frame. Combined with the joint states from
+# the robot's joint publisher, this determines the part's pose in any frame
+# via forward kinematics, which is what the insertion step consumes.
+geometry_msgs/PoseStamped grasped_part_pose
 ---
 # FEEDBACK — DRAFT (proposed 2026-07-15, not yet agreed with the grasp-node side)
 string phase              # e.g. "PLANNING" | "GRASPING_BASE" | "GRASPING_PART" | "TRANSPORTING"
