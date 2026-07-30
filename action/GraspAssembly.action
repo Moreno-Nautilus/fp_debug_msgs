@@ -28,6 +28,12 @@ string message
 # the robot's joint publisher, this determines the part's pose in any frame
 # via forward kinematics, which is what the insertion step consumes.
 geometry_msgs/PoseStamped grasped_part_pose
+# DRAFT (2026-07-30, to agree with the grasp node): EXECUTED grasp orientation
+# in the planned-pinch parameterization (azimuth about insertion axis, tilt
+# about rotated pinch axis; 0/0 = aligned). Forwarded by the state machine to
+# InsertPart — the grasp-generalized insertion policy needs it.
+float32 executed_tilt_rad
+float32 executed_azimuth_rad
 ---
 # FEEDBACK — DRAFT (proposed 2026-07-15, not yet agreed with the grasp-node side)
 string phase              # e.g. "PLANNING" | "GRASPING_BASE" | "GRASPING_PART" | "TRANSPORTING"

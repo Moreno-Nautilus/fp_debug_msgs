@@ -13,6 +13,12 @@ string inserter_robot     # "left" | "right", arms' perspective
 # contract for insertion-time pose streaming exists, live tracking may
 # supersede this snapshot.
 geometry_msgs/PoseStamped socket_pose
+# EXECUTED grasp orientation relative to the planned pinch frame (2026-07-30,
+# grasp-generalized policy): azimuth about the insertion axis, then tilt about
+# the rotated pinch axis. 0/0 = aligned grasp (pre-refactor behavior). Trained
+# family: tilt in [0, pi/2], azimuth in (-pi, pi]. Reported by the grasp node.
+float32 grasp_tilt_rad
+float32 grasp_azimuth_rad
 ---
 bool success
 string message
